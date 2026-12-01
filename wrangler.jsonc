@@ -1,0 +1,26 @@
+// Cloudflare Workers config (same deploy method as SAKURA: push to GitHub → Cloudflare builds & deploys).
+// - Static page (dist/) is served as Worker static assets — free, doesn't run any code.
+// - Only /api/* runs the small Worker in worker/index.ts (records anonymous events into D1).
+{
+  "name": "timlyn-fx",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "timlyn-events",
+      // Created 2026-12-01 in your Cloudflare account (region WEUR).
+      "database_id": "e2db6535-37b1-458f-8b8d-42c44b7286d2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
