@@ -36,7 +36,7 @@ PIECES = {
             (214, 522, 810, 563),  # tagline
             (295, 577, 728, 635),  # subtitle
         ],
-        {"top": 8, "right": 24},
+        {"top": 8, "right": 24, "left": 34},
     ),
     # liquid splash, top-left
     "splash-tl": ((0, 0, 216, 248), [(50, 22, 236, 66), (200, 60, 216, 248)], {"right": 16, "bottom": 18}),
